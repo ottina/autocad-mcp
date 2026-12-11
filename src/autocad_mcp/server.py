@@ -46,6 +46,7 @@ async def drawing(
       info       — Get drawing extents, entity count, layers, blocks.
       save       — Save current drawing. data: {path?} (saves to path if given, else QSAVE)
       save_as_dxf — Export as DXF. data: {path}
+      export_layout_to_model — Export layout to model space. data: {path}
       plot_pdf   — Plot to PDF. data: {path}
       purge      — Purge unused objects.
       get_variables — Get system variables. data: {names: [...]}
@@ -63,6 +64,8 @@ async def drawing(
         result = await backend.drawing_save(data.get("path"))
     elif operation == "save_as_dxf":
         result = await backend.drawing_save_as_dxf(data["path"])
+    elif operation == "export_layout_to_model":
+        result = await backend.drawing_export_layout(data["path"])
     elif operation == "plot_pdf":
         result = await backend.drawing_plot_pdf(data["path"])
     elif operation == "purge":

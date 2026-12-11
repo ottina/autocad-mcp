@@ -77,6 +77,10 @@ class AutoCADBackend(ABC):
     async def drawing_save_as_dxf(self, path: str) -> CommandResult:
         return CommandResult(ok=False, error="Not supported on this backend")
 
+    async def drawing_export_layout(self, path: str) -> CommandResult:
+        return CommandResult(ok=False, error="Not supported on this backend")
+
+
     async def drawing_create(self, name: str | None = None) -> CommandResult:
         return CommandResult(ok=False, error="Not supported on this backend")
 

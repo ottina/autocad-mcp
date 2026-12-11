@@ -595,6 +595,18 @@
            (cons T (strcat "\"" (mcp-escape-string path) "\"")))
          (cons nil "Save path required"))))
 
+    ((= cmd-name "drawing_export_layout")
+     (progn
+       (setq path (mcp-json-get-string params-json "path"))
+       (if path
+         (progn 
+           (setvar "FILEDIA" 0)
+           (setvar "TILEMODE" 0)
+           (command "_.-EXPORTLAYOUT" path)
+           (setvar "FILEDIA" 1)
+           (cons T (strcat "\"" (mcp-escape-string path) "\"")))
+         (cons nil "Export path required"))))
+
     ((= cmd-name "drawing-purge")
      (command "_.-PURGE" "_ALL" "*" "_N")
      (cons T "\"purged\""))

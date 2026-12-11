@@ -378,6 +378,10 @@ class FileIPCBackend(AutoCADBackend):
             return CommandResult(ok=False, error='WORKER_DXF_TRANSITION_NOT_QUALIFIED')
         return await self._dispatch("drawing-save-as-dxf", {"path": path})
 
+    async def drawing_export_layout(self, path: str) -> CommandResult:
+        return await self._dispatch("drawing_export_layout", {"path": path})
+
+
     async def drawing_create(self, name: str | None = None) -> CommandResult:
         return await self._dispatch("drawing-create", {"name": name})
 
