@@ -60,3 +60,10 @@ def test_insert_with_attributes_fills_the_attributes_object():
     body = _defun("mcp-cmd-block-insert-with-attribs")
     assert '(foreach pair (mcp-json-get-flat-object params "attributes")' in body
     assert "(set_attribute_value ent (car pair) (cdr pair))" in body
+
+
+def test_dispatchers_turn_file_dialogs_back_on_after_a_failed_handler():
+    for name in ("mcp-dispatch-v3", "c:mcp-dispatch"):
+        body = _defun(name)
+        caught = body.index("'mcp-dispatch-command")
+        assert body.index('(setvar "FILEDIA" 1)') > caught

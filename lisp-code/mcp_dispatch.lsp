@@ -1776,6 +1776,8 @@
              (repeat 4 (if (= 1 (logand 1 (getvar "CMDACTIVE"))) (command)))
              (setvar "OSMODE" old-osmode)
              (setvar "CMDECHO" old-cmdecho)
+             ;; A handler that failed or was cancelled midway can leave file dialogs off.
+             (setvar "FILEDIA" 1)
              (if (vl-catch-all-error-p result)
                (setq result (cons nil (vl-catch-all-error-message result))))))
           (if (car result)
@@ -1831,6 +1833,8 @@
               (repeat 4 (if (= 1 (logand 1 (getvar "CMDACTIVE"))) (command)))
               (setvar "OSMODE" old-osmode)
               (setvar "CMDECHO" old-cmdecho)
+              ;; A handler that failed or was cancelled midway can leave file dialogs off.
+              (setvar "FILEDIA" 1)
 
               ;; Handle error from vl-catch-all-apply
               (if (vl-catch-all-error-p result)
