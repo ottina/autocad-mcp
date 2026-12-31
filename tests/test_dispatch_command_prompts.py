@@ -67,3 +67,11 @@ def test_dispatchers_turn_file_dialogs_back_on_after_a_failed_handler():
         body = _defun(name)
         caught = body.index("'mcp-dispatch-command")
         assert body.index('(setvar "FILEDIA" 1)') > caught
+
+
+def test_drawing_open_never_turns_file_dialogs_off():
+    body = _defun("mcp-dispatch-command")
+    start = body.index('(= cmd-name "drawing-open")')
+    branch = body[start : body.index(";; --- P&ID ---", start)]
+    assert "vla-open" in branch and "vla-activate" in branch
+    assert '(setvar "FILEDIA"' not in branch

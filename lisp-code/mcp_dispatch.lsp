@@ -616,9 +616,11 @@
        (setq path (mcp-json-get-string params-json "path"))
        (if path
          (progn
-           (setvar "FILEDIA" 0)
-           (command "_.OPEN" path)
-           (setvar "FILEDIA" 1)
+           ;; ActiveX open: FILEDIA is a saved per-user setting, so never switch it
+           ;; off across a document change, where the restore may not run.
+           (vl-load-com)
+           (vla-activate
+             (vla-open (vla-get-documents (vlax-get-acad-object)) path))
            (cons T (strcat "\"opened: " (mcp-escape-string path) "\"")))
          (cons nil "Path required"))))
 
